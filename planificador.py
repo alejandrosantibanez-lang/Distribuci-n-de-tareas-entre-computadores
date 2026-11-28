@@ -25,3 +25,7 @@ class Planificador:
             computadores[menor].asignar_tarea(tarea)
             cargas[menor] += tarea.duracion
         return computadores
+
+    def exhaustivo(self):
+        Computadores = []
+        return Computadores

@@ -1,4 +1,4 @@
-from tarea import Tarea, agregar_tarea
+""" from tarea import Tarea, agregar_tarea
 from planificador import Planificador
 
 tareas = []
@@ -33,3 +33,14 @@ for computador in computadores:
     if computador.carga > tiempo_total:
         tiempo_total = computador.carga
 print("tiempo de finalizacion", tiempo_total)
+"""
+
+from PyQt6.QtWidgets import QApplication
+from interfaz import Interfaz
+
+app = QApplication([])
+
+ventana = Interfaz()
+ventana.show()
+
+app.exec()
