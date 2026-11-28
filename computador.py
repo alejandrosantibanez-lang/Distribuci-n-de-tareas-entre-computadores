@@ -11,3 +11,7 @@ class Computador:
     def quitar_tarea(self):
         tarea = self.tareas.pop()
         self.carga -= tarea.duracion
+
+    def reiniciar(self):
+        self.tareas = []
+        self.carga = 0

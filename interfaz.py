@@ -47,9 +47,9 @@ class Interfaz(QWidget):
         boton_greedy.clicked.connect(self.ejecutar_greedy)
         layout.addWidget(boton_greedy)
 
-        boton_exhaustivo = QPushButton("Ejecutar Exhaustivo")
-        boton_exhaustivo.clicked.connect(self.ejecutar_exhaustivo)
-        layout.addWidget(boton_exhaustivo)
+        boton_resolver_fuerza_bruta = QPushButton("Ejecutar Fuerza Bruta")
+        boton_resolver_fuerza_bruta.clicked.connect(self.ejecutar_resolver_fuerza_bruta)
+        layout.addWidget(boton_resolver_fuerza_bruta)
 
         self.resultado = QLabel("Resultados")
         layout.addWidget(self.resultado)
@@ -108,7 +108,7 @@ class Interfaz(QWidget):
         self.resultado.setText(texto)
         graficar(computadores, "Greedy")
 
-    def ejecutar_exhaustivo(self):
+    def ejecutar_resolver_fuerza_bruta(self):
 
         m = self.cantidad.value()
 
@@ -118,7 +118,7 @@ class Interfaz(QWidget):
         #tomamos el tiempo
 
         inicio = time.perf_counter()
-        computadores = planificador.exhaustivo()
+        computadores = planificador.resolver_fuerza_bruta()
         fin = time.perf_counter()
 
         tiempo_de_ejecucion = fin - inicio
@@ -126,6 +126,7 @@ class Interfaz(QWidget):
         texto = ""
         tiempo_total = 0
 
+        computadores = planificador.computadores
         for computador in computadores:
 
             texto += "Computador " + str(computador.id) + "\n"
