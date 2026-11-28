@@ -64,4 +64,4 @@ class Planificador:
             for indice_tarea, indice_pc in enumerate(mejor_combinacion):
                 self.computadores[indice_pc].asignar_tarea(self.tareas[indice_tarea])
 
-        return self.cantidad_computadores
+        return self.computadores

@@ -4,7 +4,8 @@ from PyQt6.QtWidgets import (
     QSpinBox,
     QPushButton,
     QVBoxLayout,
-    QListWidget
+    QListWidget,
+    QMessageBox
 )
 
 from tarea import Tarea, agregar_tarea
@@ -40,6 +41,10 @@ class Interfaz(QWidget):
         boton_agregar.clicked.connect(self.agregar)
         layout.addWidget(boton_agregar)
 
+        boton_limpiar = QPushButton("Limpiar tareas")
+        boton_limpiar.clicked.connect(self.limpiar)
+        layout.addWidget(boton_limpiar)
+
         self.lista = QListWidget()
         layout.addWidget(self.lista)
 
@@ -55,6 +60,11 @@ class Interfaz(QWidget):
         layout.addWidget(self.resultado)
 
         self.setLayout(layout)
+
+    def limpiar(self):
+        self.tareas.clear()
+        self.lista.clear()
+        self.resultado.setText("resultados")
 
 
     def agregar(self):
@@ -112,6 +122,13 @@ class Interfaz(QWidget):
 
         m = self.cantidad.value()
 
+        n= len(self.tareas)
+
+        combinaciones = m ** n
+        if combinaciones > 100000:
+            QMessageBox.warning(self, "Advertencia", "Demasiadas combinaciones para fuerza bruta")
+            return
+
         planificador = Planificador(self.tareas, m)
 
 
@@ -126,7 +143,6 @@ class Interfaz(QWidget):
         texto = ""
         tiempo_total = 0
 
-        computadores = planificador.computadores
         for computador in computadores:
 
             texto += "Computador " + str(computador.id) + "\n"
