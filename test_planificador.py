@@ -104,26 +104,19 @@ class TestPlanificador(unittest.TestCase):
             Tarea(2, 3),
             Tarea(3, 2),
             Tarea(4, 2),
-            Tarea(5,2)
+            Tarea(5, 2)
         ]
         planificador = Planificador(tareas, 2)
 
-        greedy = planificador.greedy()
-        fuerza_bruta = planificador.resolver_fuerza_bruta()
+        planificador.greedy()
+        tiempo_greedy = planificador.obtener_tiempo_total()
 
-        tiempo_greedy = 0
-        tiempo_fuerza_bruta = 0
-
-        for computador in greedy:
-            if computador.carga > tiempo_greedy:
-                tiempo_greedy = computador.carga
-
-        for computador in fuerza_bruta:
-            if computador.carga > tiempo_fuerza_bruta:
-                tiempo_fuerza_bruta = computador.carga
+        planificador.resolver_fuerza_bruta()
+        tiempo_fuerza_bruta = planificador.obtener_tiempo_total()
 
         self.assertEqual(tiempo_greedy, 7)
         self.assertEqual(tiempo_fuerza_bruta, 6)
+
 
     def test_durcion_negativa(self):
         with self.assertRaises(ValueError):
