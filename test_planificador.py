@@ -54,6 +54,16 @@ class TestPlanificador(unittest.TestCase):
         self.assertEqual(computadores[0].carga, 5)
         self.assertEqual(computadores[1].carga, 0)
 
+    def test_mas_computadores(self):
+        tareas = [Tarea(1,8), Tarea(2,5)]
+        planificador = Planificador(tareas, 4)
+        computadores = planificador.greedy()
+
+        self.assertEqual(computadores[0].carga, 8)
+        self.assertEqual(computadores[1].carga, 5)
+        self.assertEqual(computadores[2].carga, 0)
+        self.assertEqual(computadores[3].carga, 0)
+
         #------------------------
         #test de fuerza bruta ahora
         #-------------------------
@@ -104,6 +114,21 @@ class TestPlanificador(unittest.TestCase):
 
         self.assertEqual(computadores[0].carga, 5)
         self.assertEqual(computadores[1].carga, 0)
+        
+    def test_mas_computadores_bruta(self):
+        tareas = [Tarea(1, 8), Tarea(2, 5)]
+        planificador = Planificador(tareas, 4)
+        computadores = planificador.resolver_fuerza_bruta()
+
+        # En fuerza bruta el orden de qué PC recibe la tarea puede variar según la primera
+        # combinación óptima encontrada, así que ordenamos las cargas para verificar
+        cargas_ordenadas = sorted([pc.carga for pc in computadores], reverse=True)
+        self.assertEqual(cargas_ordenadas, [8, 5, 0, 0])
+
+
+        #------------------------
+        #test de greedy no optimo
+        #-------------------------
 
 
     def test_comparacion(self):
@@ -125,6 +150,9 @@ class TestPlanificador(unittest.TestCase):
         self.assertEqual(tiempo_greedy, 7)
         self.assertEqual(tiempo_fuerza_bruta, 6)
 
+        #------------------------
+        #test excepciones
+        #-------------------------
 
     def test_duracion_negativa(self):
         with self.assertRaises(ValueError):
@@ -139,15 +167,7 @@ class TestPlanificador(unittest.TestCase):
         with self.assertRaises(ValueError):
             Planificador(tareas, 0)
 
-    def test_mas_computadores(self):
-        tareas = [Tarea(1,8), Tarea(2,5)]
-        planificador = Planificador(tareas, 4)
-        computadores = planificador.greedy()
 
-        self.assertEqual(computadores[0].carga, 8)
-        self.assertEqual(computadores[1].carga, 5)
-        self.assertEqual(computadores[2].carga, 0)
-        self.assertEqual(computadores[3].carga, 0)
 
 if __name__ == "__main__":
     unittest.main()
