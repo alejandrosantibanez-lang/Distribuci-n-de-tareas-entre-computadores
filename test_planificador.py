@@ -24,6 +24,10 @@ class TestPlanificador(unittest.TestCase):
 
         self.assertEqual(computadores[1].carga, 10)
 
+        # Verifica que estén todas las tareas sin pérdidas ni duplicados
+        total_tareas = sum(len(pc.tareas) for pc in computadores)
+        self.assertEqual(total_tareas, 4)
+
     def test_un_computador(self):
         tareas = [Tarea(1,5), Tarea(2,3)]
 
@@ -70,6 +74,10 @@ class TestPlanificador(unittest.TestCase):
         self.assertEqual(computadores[0].carga, 10)
 
         self.assertEqual(computadores[1].carga, 10)
+
+        # Verifica que estén todas las tareas sin pérdidas ni duplicados
+        total_tareas = sum(len(pc.tareas) for pc in computadores)
+        self.assertEqual(total_tareas, 4)
 
     def test_un_computador_bruta(self):
         tareas = [Tarea(1,5), Tarea(2,3)]
@@ -118,7 +126,7 @@ class TestPlanificador(unittest.TestCase):
         self.assertEqual(tiempo_fuerza_bruta, 6)
 
 
-    def test_durcion_negativa(self):
+    def test_duracion_negativa(self):
         with self.assertRaises(ValueError):
             Tarea(1, -5)
 
