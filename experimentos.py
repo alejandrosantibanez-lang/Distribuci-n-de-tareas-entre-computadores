@@ -33,14 +33,6 @@ for n in cantidades:
 
     tiempos_greedy.append(fin-inicio)
 
-    #le calculamos el tiempo a fuerza bruta
-    inicio = time.perf_counter()
-    bruta = planificador.resolver_fuerza_bruta()
-    fin = time.perf_counter()
-
-    tiempos_fuerza_burta.append(fin-inicio)
-
-
     #buscamos la mayor carga de greedy
 
     mayor_greedy = 0
@@ -50,6 +42,16 @@ for n in cantidades:
             mayor_greedy = computador.carga
     cargas_greedy.append(mayor_greedy)
 
+
+
+
+
+    #le calculamos el tiempo a fuerza bruta
+    inicio = time.perf_counter()
+    bruta = planificador.resolver_fuerza_bruta()
+    fin = time.perf_counter()
+
+    tiempos_fuerza_burta.append(fin-inicio)
 
 
     #buscamos la mayor carga a bruta
