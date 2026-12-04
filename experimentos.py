@@ -33,6 +33,13 @@ for n in cantidades:
 
     tiempos_greedy.append(fin-inicio)
 
+    #buscamos la mayor carga de greedy ANTES de ejecutar fuerza bruta
+    mayor_greedy = 0
+    for computador in greedy:
+        if computador.carga > mayor_greedy:
+            mayor_greedy = computador.carga
+    cargas_greedy.append(mayor_greedy)
+
     #le calculamos el tiempo a fuerza bruta
     inicio = time.perf_counter()
     bruta = planificador.resolver_fuerza_bruta()
@@ -40,26 +47,13 @@ for n in cantidades:
 
     tiempos_fuerza_burta.append(fin-inicio)
 
-
-    #buscamos la mayor carga de greedy
-
-    mayor_greedy = 0
-
-    for computador in greedy:
-        if computador.carga > mayor_greedy:
-            mayor_greedy = computador.carga
-    cargas_greedy.append(mayor_greedy)
-
-
-
     #buscamos la mayor carga a bruta
-
     mayor_bruta = 0
-
     for computador in bruta:
         if computador.carga > mayor_bruta:
             mayor_bruta = computador.carga
     cargas_bruta.append(mayor_bruta)
+
 
     print("cantidad de tareas: ", n)
     print("cantidad de computadores: ", m)
@@ -75,9 +69,10 @@ plt.figure()
 plt.plot(cantidades, tiempos_greedy, marker="o", label="Greedy")
 plt.plot(cantidades, tiempos_fuerza_burta, marker="o", label="Fuerza bruta")
 
+plt.yscale("log")
 plt.title("comparacion de tiempos de ejecucion")
 plt.xlabel("cantidad de tareas")
-plt.ylabel("tiempo en segundos")
+plt.ylabel("tiempo en segundos (escala log)")
 plt.legend()
 
 plt.show()
